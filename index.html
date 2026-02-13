@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --px: 4px;
+  --bg: #2d1b2e;
+  --bg-glow: #3a1f3d;
+  --envelope: #c9a66b;
+  --envelope-dark: #b08c4a;
+  --envelope-fold: #a07a3a;
+  --flap: #d4b87a;
+  --seal-red: #c0392b;
+  --seal-dark: #962d22;
+  --paper: #fdf6e3;
+  --paper-line: #f0e4cc;
+  --ink: #3b2c2c;
+  --accent: #c0392b;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 40%, var(--bg-glow) 0%, var(--bg) 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Scene ──────────────────────────────────────────────── */
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 800px;
+}
+
+/* ── Envelope Wrapper ───────────────────────────────────── */
+.envelope {
+  position: relative;
+  width: calc(60 * var(--px));
+  height: calc(32 * var(--px));
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  perspective: 800px;
+}
+
+.envelope:hover .envelope-body {
+  filter: brightness(1.05);
+}
+
+/* ── Envelope Body ──────────────────────────────────────── */
+.envelope-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--envelope);
+  border: calc(0.5 * var(--px)) solid var(--envelope-dark);
+  border-radius: calc(0.5 * var(--px));
+  z-index: 3;
+  transition: opacity 0.6s ease 0.8s, transform 0.6s ease 0.8s;
+}
+
+/* Fold lines */
+.envelope-body::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: var(--px);
+  height: var(--px);
+  background: transparent;
+  box-shadow:
+    calc(2 * var(--px)) calc(2 * var(--px)) 0 0 var(--envelope-fold),
+    calc(3 * var(--px)) calc(3 * var(--px)) 0 0 var(--envelope-fold),
+    calc(4 * var(--px)) calc(4 * var(--px)) 0 0 var(--envelope-fold),
+    calc(5 * var(--px)) calc(5 * var(--px)) 0 0 var(--envelope-fold),
+    calc(6 * var(--px)) calc(6 * var(--px)) 0 0 var(--envelope-fold),
+    calc(7 * var(--px)) calc(7 * var(--px)) 0 0 var(--envelope-fold),
+    calc(8 * var(--px)) calc(8 * var(--px)) 0 0 var(--envelope-fold),
+    calc(9 * var(--px)) calc(9 * var(--px)) 0 0 var(--envelope-fold),
+    calc(10 * var(--px)) calc(10 * var(--px)) 0 0 var(--envelope-fold),
+    calc(11 * var(--px)) calc(11 * var(--px)) 0 0 var(--envelope-fold),
+    calc(12 * var(--px)) calc(12 * var(--px)) 0 0 var(--envelope-fold),
+    calc(57 * var(--px)) calc(2 * var(--px)) 0 0 var(--envelope-fold),
+    calc(56 * var(--px)) calc(3 * var(--px)) 0 0 var(--envelope-fold),
+    calc(55 * var(--px)) calc(4 * var(--px)) 0 0 var(--envelope-fold),
+    calc(54 * var(--px)) calc(5 * var(--px)) 0 0 var(--envelope-fold),
+    calc(53 * var(--px)) calc(6 * var(--px)) 0 0 var(--envelope-fold),
+    calc(52 * var(--px)) calc(7 * var(--px)) 0 0 var(--envelope-fold),
+    calc(51 * var(--px)) calc(8 * var(--px)) 0 0 var(--envelope-fold),
+    calc(50 * var(--px)) calc(9 * var(--px)) 0 0 var(--envelope-fold),
+    calc(49 * var(--px)) calc(10 * var(--px)) 0 0 var(--envelope-fold),
+    calc(48 * var(--px)) calc(11 * var(--px)) 0 0 var(--envelope-fold),
+    calc(47 * var(--px)) calc(12 * var(--px)) 0 0 var(--envelope-fold);
+}
+
+/* ── Envelope Flap (downward-pointing triangle on body) ── */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(22 * var(--px));
+  background: var(--flap);
+  clip-path: polygon(
+    0% 0%,
+    0% calc(2 * var(--px)),
+    calc(3 * var(--px)) calc(2 * var(--px)),
+    calc(3 * var(--px)) calc(4 * var(--px)),
+    calc(6 * var(--px)) calc(4 * var(--px)),
+    calc(6 * var(--px)) calc(6 * var(--px)),
+    calc(9 * var(--px)) calc(6 * var(--px)),
+    calc(9 * var(--px)) calc(8 * var(--px)),
+    calc(12 * var(--px)) calc(8 * var(--px)),
+    calc(12 * var(--px)) calc(10 * var(--px)),
+    calc(15 * var(--px)) calc(10 * var(--px)),
+    calc(15 * var(--px)) calc(12 * var(--px)),
+    calc(18 * var(--px)) calc(12 * var(--px)),
+    calc(18 * var(--px)) calc(14 * var(--px)),
+    calc(21 * var(--px)) calc(14 * var(--px)),
+    calc(21 * var(--px)) calc(16 * var(--px)),
+    calc(24 * var(--px)) calc(16 * var(--px)),
+    calc(24 * var(--px)) calc(18 * var(--px)),
+    calc(27 * var(--px)) calc(18 * var(--px)),
+    calc(27 * var(--px)) calc(20 * var(--px)),
+    calc(30 * var(--px)) calc(22 * var(--px)),
+    calc(33 * var(--px)) calc(20 * var(--px)),
+    calc(33 * var(--px)) calc(18 * var(--px)),
+    calc(36 * var(--px)) calc(18 * var(--px)),
+    calc(36 * var(--px)) calc(16 * var(--px)),
+    calc(39 * var(--px)) calc(16 * var(--px)),
+    calc(39 * var(--px)) calc(14 * var(--px)),
+    calc(42 * var(--px)) calc(14 * var(--px)),
+    calc(42 * var(--px)) calc(12 * var(--px)),
+    calc(45 * var(--px)) calc(12 * var(--px)),
+    calc(45 * var(--px)) calc(10 * var(--px)),
+    calc(48 * var(--px)) calc(10 * var(--px)),
+    calc(48 * var(--px)) calc(8 * var(--px)),
+    calc(51 * var(--px)) calc(8 * var(--px)),
+    calc(51 * var(--px)) calc(6 * var(--px)),
+    calc(54 * var(--px)) calc(6 * var(--px)),
+    calc(54 * var(--px)) calc(4 * var(--px)),
+    calc(57 * var(--px)) calc(4 * var(--px)),
+    calc(57 * var(--px)) calc(2 * var(--px)),
+    calc(60 * var(--px)) calc(2 * var(--px)),
+    100% 0%
+  );
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  z-index: 5;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease 0.8s;
+}
+
+/* ── Heart Seal (pixel art) ─────────────────────────────── */
+.envelope-seal {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: calc(13 * var(--px));
+  transform: translateX(calc(-5.5 * var(--px)));
+  width: var(--px);
+  height: var(--px);
+  background: transparent;
+  box-shadow:
+    calc(1 * var(--px)) 0 0 0 var(--seal-red),
+    calc(2 * var(--px)) 0 0 0 var(--seal-red),
+    calc(3 * var(--px)) 0 0 0 var(--seal-red),
+    calc(7 * var(--px)) 0 0 0 var(--seal-red),
+    calc(8 * var(--px)) 0 0 0 var(--seal-red),
+    calc(9 * var(--px)) 0 0 0 var(--seal-red),
+    0                    calc(1 * var(--px)) 0 0 var(--seal-red),
+    calc(1 * var(--px))  calc(1 * var(--px)) 0 0 var(--seal-red),
+    calc(2 * var(--px))  calc(1 * var(--px)) 0 0 var(--seal-red),
+    calc(3 * var(--px))  calc(1 * var(--px)) 0 0 var(--seal-red),
+    calc(4 * var(--px))  calc(1 * var(--px)) 0 0 var(--seal-red),
+    calc(5 * var(--px))  calc(1 * var(--px)) 0 0 var(--seal-dark),
+    calc(6 * var(--px))  calc(1 * var(--px)) 0 0 var(--seal-red),
+    calc(7 * var(--px))  calc(1 * var(--px)) 0 0 var(--seal-red),
+    calc(8 * var(--px))  calc(1 * var(--px)) 0 0 var(--seal-red),
+    calc(9 * var(--px))  calc(1 * var(--px)) 0 0 var(--seal-red),
+    calc(10 * var(--px)) calc(1 * var(--px)) 0 0 var(--seal-red),
+    0                    calc(2 * var(--px)) 0 0 var(--seal-red),
+    calc(1 * var(--px))  calc(2 * var(--px)) 0 0 var(--seal-red),
+    calc(2 * var(--px))  calc(2 * var(--px)) 0 0 var(--seal-red),
+    calc(3 * var(--px))  calc(2 * var(--px)) 0 0 var(--seal-red),
+    calc(4 * var(--px))  calc(2 * var(--px)) 0 0 var(--seal-red),
+    calc(5 * var(--px))  calc(2 * var(--px)) 0 0 var(--seal-red),
+    calc(6 * var(--px))  calc(2 * var(--px)) 0 0 var(--seal-red),
+    calc(7 * var(--px))  calc(2 * var(--px)) 0 0 var(--seal-red),
+    calc(8 * var(--px))  calc(2 * var(--px)) 0 0 var(--seal-red),
+    calc(9 * var(--px))  calc(2 * var(--px)) 0 0 var(--seal-red),
+    calc(10 * var(--px)) calc(2 * var(--px)) 0 0 var(--seal-red),
+    0                    calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(1 * var(--px))  calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(2 * var(--px))  calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(3 * var(--px))  calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(4 * var(--px))  calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(5 * var(--px))  calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(6 * var(--px))  calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(7 * var(--px))  calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(8 * var(--px))  calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(9 * var(--px))  calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(10 * var(--px)) calc(3 * var(--px)) 0 0 var(--seal-red),
+    calc(1 * var(--px))  calc(4 * var(--px)) 0 0 var(--seal-red),
+    calc(2 * var(--px))  calc(4 * var(--px)) 0 0 var(--seal-red),
+    calc(3 * var(--px))  calc(4 * var(--px)) 0 0 var(--seal-red),
+    calc(4 * var(--px))  calc(4 * var(--px)) 0 0 var(--seal-red),
+    calc(5 * var(--px))  calc(4 * var(--px)) 0 0 var(--seal-red),
+    calc(6 * var(--px))  calc(4 * var(--px)) 0 0 var(--seal-red),
+    calc(7 * var(--px))  calc(4 * var(--px)) 0 0 var(--seal-red),
+    calc(8 * var(--px))  calc(4 * var(--px)) 0 0 var(--seal-red),
+    calc(9 * var(--px))  calc(4 * var(--px)) 0 0 var(--seal-red),
+    calc(2 * var(--px))  calc(5 * var(--px)) 0 0 var(--seal-red),
+    calc(3 * var(--px))  calc(5 * var(--px)) 0 0 var(--seal-red),
+    calc(4 * var(--px))  calc(5 * var(--px)) 0 0 var(--seal-red),
+    calc(5 * var(--px))  calc(5 * var(--px)) 0 0 var(--seal-red),
+    calc(6 * var(--px))  calc(5 * var(--px)) 0 0 var(--seal-red),
+    calc(7 * var(--px))  calc(5 * var(--px)) 0 0 var(--seal-red),
+    calc(8 * var(--px))  calc(5 * var(--px)) 0 0 var(--seal-red),
+    calc(3 * var(--px))  calc(6 * var(--px)) 0 0 var(--seal-red),
+    calc(4 * var(--px))  calc(6 * var(--px)) 0 0 var(--seal-red),
+    calc(5 * var(--px))  calc(6 * var(--px)) 0 0 var(--seal-red),
+    calc(6 * var(--px))  calc(6 * var(--px)) 0 0 var(--seal-red),
+    calc(7 * var(--px))  calc(6 * var(--px)) 0 0 var(--seal-red),
+    calc(4 * var(--px))  calc(7 * var(--px)) 0 0 var(--seal-dark),
+    calc(5 * var(--px))  calc(7 * var(--px)) 0 0 var(--seal-dark),
+    calc(6 * var(--px))  calc(7 * var(--px)) 0 0 var(--seal-dark),
+    calc(5 * var(--px))  calc(8 * var(--px)) 0 0 var(--seal-dark);
+  transition: opacity 0.6s ease 0.8s;
+}
+
+/* ── Letter (fixed overlay — hidden until opened) ───────── */
+.letter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, 88vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      var(--paper-line) 27px,
+      var(--paper-line) 28px
+    ),
+    var(--paper);
+  border-radius: 4px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.25);
+  padding: 32px 28px;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.letter.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter-heading {
+  font-family: 'Snell Roundhand', 'Segoe Script', cursive;
+  font-size: clamp(20px, 4.5vw, 30px);
+  color: var(--accent);
+  margin-bottom: 16px;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.letter-body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(13px, 2.8vw, 17px);
+  line-height: 1.75;
+  color: var(--ink);
+  min-height: 3em;
+}
+
+.letter-body .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--ink);
+  vertical-align: text-bottom;
+  margin-left: 1px;
+  animation: blink 0.7s step-end infinite;
+}
+
+.letter-sign {
+  font-family: 'Snell Roundhand', 'Segoe Script', cursive;
+  font-size: clamp(18px, 4vw, 26px);
+  color: var(--accent);
+  margin-top: 20px;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+/* ── Hint Text ──────────────────────────────────────────── */
+.hint {
+  margin-top: calc(6 * var(--px));
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(12px, 2.5vw, 16px);
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.1em;
+  animation: pulse 2s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+}
+
+/* ── Floating Hearts Background ─────────────────────────── */
+#hearts-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -20px;
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  animation: rise linear forwards;
+  opacity: 0;
+}
+
+/* ── Keyframes ──────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(calc(-2 * var(--px))); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+@keyframes rise {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+}
+
+/* ── Opened State ───────────────────────────────────────── */
+.envelope.opened {
+  animation: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.envelope.opened .envelope-flap {
+  transform: rotateX(-180deg);
+}
+
+.envelope.opened .envelope-body,
+.envelope.opened .envelope-flap,
+.envelope.opened .envelope-seal {
+  opacity: 0;
+}
+
+.envelope.opened .envelope-body {
+  transform: scale(0.9);
+}
+
+.letter-heading.visible,
+.letter-sign.visible {
+  opacity: 1;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 400px) {
+  :root { --px: 2.5px; }
+  .letter { padding: 24px 20px; }
+}
+
+@media (min-width: 401px) and (max-width: 600px) {
+  :root { --px: 3px; }
+  .letter { padding: 28px 24px; }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  :root { --px: 4px; }
+}
+
+@media (min-width: 901px) {
+  :root { --px: 5px; }
+}
+</style>
+</head>
+<body>
+
+<div id="hearts-bg"></div>
+
+<div class="scene">
+  <div class="envelope" id="envelope">
+    <div class="envelope-body"></div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-seal"></div>
+  </div>
+  <div class="hint" id="hint">click to open</div>
+</div>
+
+<div class="letter" id="letter">
+  <div class="letter-heading" id="letter-heading">To my dear wife Pratyusha,</div>
+  <div class="letter-body" id="letter-body"></div>
+  <div class="letter-sign" id="letter-sign">With all my love,<br>Will</div>
+</div>
+
+<script>
+(function() {
+  var envelope = document.getElementById('envelope');
+  var hint = document.getElementById('hint');
+  var letter = document.getElementById('letter');
+  var heading = document.getElementById('letter-heading');
+  var body = document.getElementById('letter-body');
+  var sign = document.getElementById('letter-sign');
+  var container = document.getElementById('hearts-bg');
+  var opened = false;
+
+  var message =
+    "I think about the past 2.5 years that we've been together, " +
+    "and honestly I don't even remember my life before meeting you. " +
+    "Not because I have bad memory (even though my memory is not the best), " +
+    "but because my life has changed so much and so dramatically since meeting you. " +
+    "You're the most amazing person I've ever met and the most beautiful person " +
+    "in my life (and in the multiverse across all time), and I genuinely cherish " +
+    "every moment we have together \u2014 even when we're not doing \u201Cfun\u201D stuff, " +
+    "there's absolutely nothing I'd rather spend my time doing or person I'd rather " +
+    "spend it with. You're my masala, and I want to become your masala too " +
+    "(or maybe just black pepper or something, I think goo is always going to be " +
+    "more outgoing and crazy by nature in terms of wanting to go BASE jumping " +
+    "and stuff). Our relationship of course had its ups and downs as many " +
+    "relationships do, but what's never changed and never will is that we love " +
+    "each other the most, and always put each other first. I know I'm not the " +
+    "best at everything, but hopefully you know that I'm trying and that I love " +
+    "you more than anything, so thank you for putting up with me now and forever." +
+    "\n\n" +
+    "Marrying you was the best decision I've ever made in my entire life, " +
+    "and I would not spend it with anyone else. Will you be my Valentine?";
+
+  /* ── Background hearts (start immediately) ─────────── */
+  function spawnOneHeart() {
+    var heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    var left = Math.random() * 100;
+    var size = 2 + Math.random() * 2.5;
+    var dur = 8 + Math.random() * 7;
+    var colors = ['#e74c6f', '#c0392b', '#e84393', '#fd79a8'];
+    var color = colors[Math.floor(Math.random() * colors.length)];
+
+    heart.style.left = left + '%';
+    heart.style.animationDuration = dur + 's';
+    heart.style.width = size + 'px';
+    heart.style.height = size + 'px';
+
+    var p = size;
+    heart.style.boxShadow =
+      (1*p)+'px 0 0 0 '+color+','+
+      (2*p)+'px 0 0 0 '+color+','+
+      (4*p)+'px 0 0 0 '+color+','+
+      (5*p)+'px 0 0 0 '+color+','+
+      '0 '+(1*p)+'px 0 0 '+color+','+
+      (1*p)+'px '+(1*p)+'px 0 0 '+color+','+
+      (2*p)+'px '+(1*p)+'px 0 0 '+color+','+
+      (3*p)+'px '+(1*p)+'px 0 0 '+color+','+
+      (4*p)+'px '+(1*p)+'px 0 0 '+color+','+
+      (5*p)+'px '+(1*p)+'px 0 0 '+color+','+
+      (6*p)+'px '+(1*p)+'px 0 0 '+color+','+
+      '0 '+(2*p)+'px 0 0 '+color+','+
+      (1*p)+'px '+(2*p)+'px 0 0 '+color+','+
+      (2*p)+'px '+(2*p)+'px 0 0 '+color+','+
+      (3*p)+'px '+(2*p)+'px 0 0 '+color+','+
+      (4*p)+'px '+(2*p)+'px 0 0 '+color+','+
+      (5*p)+'px '+(2*p)+'px 0 0 '+color+','+
+      (6*p)+'px '+(2*p)+'px 0 0 '+color+','+
+      (1*p)+'px '+(3*p)+'px 0 0 '+color+','+
+      (2*p)+'px '+(3*p)+'px 0 0 '+color+','+
+      (3*p)+'px '+(3*p)+'px 0 0 '+color+','+
+      (4*p)+'px '+(3*p)+'px 0 0 '+color+','+
+      (5*p)+'px '+(3*p)+'px 0 0 '+color+','+
+      (2*p)+'px '+(4*p)+'px 0 0 '+color+','+
+      (3*p)+'px '+(4*p)+'px 0 0 '+color+','+
+      (4*p)+'px '+(4*p)+'px 0 0 '+color+','+
+      (3*p)+'px '+(5*p)+'px 0 0 '+color;
+
+    container.appendChild(heart);
+    setTimeout(function() { heart.remove(); }, dur * 1000 + 500);
+  }
+
+  // Spawn a few immediately, then steady stream
+  for (var h = 0; h < 6; h++) {
+    setTimeout(spawnOneHeart, h * 600);
+  }
+  setInterval(spawnOneHeart, 1800);
+
+  /* ── Click handler ─────────────────────────────────── */
+  envelope.addEventListener('click', function() {
+    if (opened) return;
+    opened = true;
+
+    envelope.classList.add('opened');
+    hint.style.opacity = '0';
+
+    // Show letter after envelope fades
+    setTimeout(function() {
+      letter.classList.add('visible');
+    }, 1600);
+
+    // Show heading
+    setTimeout(function() {
+      heading.classList.add('visible');
+    }, 2400);
+
+    // Start typewriter
+    setTimeout(function() {
+      typeWriter(message, body, 18, function() {
+        // Show sign-off
+        setTimeout(function() {
+          sign.classList.add('visible');
+        }, 400);
+
+        // Remove cursor
+        setTimeout(function() {
+          var cursor = body.querySelector('.cursor');
+          if (cursor) cursor.remove();
+        }, 600);
+
+        // Burst of extra hearts
+        setTimeout(function() {
+          for (var i = 0; i < 12; i++) {
+            setTimeout(spawnOneHeart, i * 150);
+          }
+        }, 400);
+      });
+    }, 3000);
+  });
+
+  function typeWriter(text, el, speed, cb) {
+    var i = 0;
+    var cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    el.appendChild(cursor);
+
+    function type() {
+      if (i < text.length) {
+        var ch = text[i];
+        if (ch === '\n') {
+          el.insertBefore(document.createElement('br'), cursor);
+        } else {
+          el.insertBefore(document.createTextNode(ch), cursor);
+        }
+        i++;
+        letter.scrollTop = letter.scrollHeight;
+        setTimeout(type, speed);
+      } else {
+        if (cb) cb();
+      }
+    }
+    type();
+  }
+})();
+</script>
+</body>
+</html>
